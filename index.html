@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist gratis: 10 configuraciones de seguridad en Microsoft 365 · Ademir Soleto</title>
+<meta name="description" content="Descarga gratis el checklist de las 10 configuraciones de seguridad que reviso primero en un Microsoft 365. Por Ademir Soleto, arquitecto de nube y seguridad Microsoft.">
+<meta property="og:title" content="¿Tu Microsoft 365 pasaría una revisión de seguridad?">
+<meta property="og:description" content="Checklist gratis: las 10 configuraciones que reviso el primer día de un proyecto.">
+<meta property="og:image" content="assets/checklist-portada.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--primary:#E85420;--accent:#FF8C5C;--bg:#0A0A0A;--surface:#161616;--line:#2a2a2a;--text:#fff;--muted:#a3a3a3;--success:#00C896;--danger:#FF3B5B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:17px}
+  a{color:var(--accent)}
+  .mono{font-family:'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .hl{color:var(--primary)}
+
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;font-size:16px;text-decoration:none;color:var(--text)}
+  .logo span{color:var(--primary)}
+  header nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+  header nav a:hover{color:var(--text)}
+
+  /* HERO */
+  .hero{padding:64px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .eyebrow{color:var(--accent)}
+  h1{font-size:50px;line-height:1.06;font-weight:800;letter-spacing:-.025em;margin:14px 0 18px}
+  .lead{font-size:19px;color:#d0d0d0;max-width:560px}
+  .bullets{list-style:none;margin:26px 0 0}
+  .bullets li{padding-left:30px;position:relative;margin:10px 0;color:#e6e6e6}
+  .bullets li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font-weight:700}
+  .author{display:flex;gap:14px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+  .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#7a2a0c);display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .author small{display:block;color:var(--muted);font-size:14px}
+
+  /* FORM CARD */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;position:sticky;top:24px}
+  .card .cover{display:block;width:62%;margin:-70px auto 18px;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px #333;transform:rotate(-2deg)}
+  .card h2{font-size:22px;line-height:1.2;margin-bottom:6px}
+  .card p.sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:600;color:#cfcfcf;margin:12px 0 6px}
+  input,select{width:100%;background:#0e0e0e;border:1px solid #333;border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;font-size:15px}
+  input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(232,84,32,.25)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .consent input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--primary)}
+  .btn{display:inline-block;width:100%;margin-top:18px;background:var(--primary);color:#fff;border:0;border-radius:10px;padding:15px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;transition:background .15s}
+  .btn:hover{background:#ff6a33}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:transparent;border:1px solid #444;color:var(--text)}
+  .btn.ghost:hover{border-color:var(--primary);background:transparent}
+  .err{color:var(--danger);font-size:13px;margin-top:10px;display:none}
+  .fine{font-size:12px;color:#777;margin-top:12px;text-align:center}
+  .thanks{display:none;text-align:center}
+  .thanks .ok{width:56px;height:56px;border-radius:50%;background:rgba(0,200,150,.15);color:var(--success);display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+  .thanks h2{margin-bottom:8px}
+  .thanks p{color:var(--muted);font-size:15px}
+
+  /* SECTIONS */
+  section.block{padding:80px 0;border-top:1px solid var(--line)}
+  h2.title{font-size:36px;line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px}
+  .intro{color:#c9c9c9;max-width:680px;font-size:18px}
+  .grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+  .grid10 div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:15px;font-weight:600;min-height:104px}
+  .grid10 span{display:block;font-family:'Geist Mono',monospace;color:var(--primary);font-size:18px;margin-bottom:8px}
+  .prio{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:30px}
+  .p1{background:rgba(232,84,32,.15);color:#ff9b73}.p2{background:rgba(255,191,64,.13);color:#ffd27a}.p3{background:rgba(0,200,150,.13);color:#5ee6bf}
+
+  .peek{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:center}
+  .peek img{width:100%;border-radius:10px;border:1px solid #333}
+  .peek ul{list-style:none}
+  .peek li{margin:14px 0;padding-left:30px;position:relative;color:#ddd}
+  .peek li:before{content:"→";position:absolute;left:0;color:var(--primary);font-weight:700}
+
+  .about{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
+  .photo{aspect-ratio:1;border-radius:18px;background:linear-gradient(160deg,#2a2a2a,#141414);border:1px solid var(--line);display:grid;place-items:center;color:#666;font-size:14px;text-align:center;padding:20px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .facts div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .facts b{display:block;font-size:22px;color:var(--primary)}
+  .facts small{color:var(--muted);font-size:13.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tags span{border:1px solid #333;border-radius:30px;padding:5px 12px;font-size:13.5px;color:#ccc}
+
+  .emb{background:linear-gradient(135deg,#1a0d07,#0A0A0A 60%);border:1px solid #3a1d10;border-radius:20px;padding:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .emb ul{list-style:none;margin-top:18px}
+  .emb li{margin:10px 0;padding-left:28px;position:relative;color:#e4e4e4}
+  .emb li:before{content:"✓";position:absolute;left:0;color:var(--primary);font-weight:700}
+  .emb .side{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .emb .side p{color:var(--muted);font-size:15px;margin-bottom:6px}
+
+  .video{margin-top:34px;aspect-ratio:16/9;max-width:860px;border-radius:14px;border:1px dashed #3a3a3a;display:grid;place-items:center;color:#777;background:#111;text-align:center;padding:20px}
+  .video iframe{width:100%;height:100%;border:0;border-radius:14px}
+
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+  .faq summary:after{content:"+";color:var(--primary);font-size:22px;line-height:1}
+  .faq details[open] summary:after{content:"–"}
+  .faq p{color:#bdbdbd;margin-top:10px;font-size:16px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px;color:#8a8a8a;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:#bbb;text-decoration:none;margin-right:18px}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width:900px){
+    body{font-size:16px}
+    .hero{padding:40px 0 56px}
+    .hero .wrap,.peek,.about,.emb{grid-template-columns:1fr}
+    h1{font-size:36px}
+    h2.title{font-size:28px}
+    .card{position:static;margin-top:70px}
+    .grid10{grid-template-columns:repeat(2,1fr)}
+    .facts{grid-template-columns:1fr}
+    .about .photo{max-width:240px}
+    .emb{padding:28px}
+    header nav{display:none}
+    .row{grid-template-columns:1fr}
+    section.block{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">GeekPanda<span>Cloud</span></a>
+    <nav><a href="#contenido">Qué incluye</a><a href="#autor">Quién soy</a><a href="#diagnostico">Diagnóstico</a></nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow mono">Checklist gratis · Seguridad Microsoft 365</div>
+      <h1>¿Tu Microsoft 365 pasaría una <span class="hl">revisión de seguridad</span>?</h1>
+      <p class="lead">Las 10 configuraciones que reviso el primer día de un proyecto, con dónde verlas, qué señal debe preocuparte y qué hacer. En español y sin humo.</p>
+      <ul class="bullets">
+        <li>Ruta en el portal para revisar cada punto en minutos</li>
+        <li>Señales de alerta que he visto en proyectos reales</li>
+        <li>Plan de prioridades: qué corregir esta semana, este mes y este trimestre</li>
+        <li>Una frase por punto para explicárselo a gerencia</li>
+      </ul>
+      <div class="author">
+        <div class="avatar">AS<!-- Reemplazar por: <img src="assets/ademir.jpg" alt="Ademir Soleto"> --></div>
+        <div><b>Ademir Soleto</b><small>Arquitecto de nube y seguridad Microsoft · +14 años en empresas y gobierno</small></div>
+      </div>
+    </div>
+
+    <div class="card" id="descargar">
+      <img class="cover" src="assets/checklist-portada.png" alt="Portada del checklist de seguridad Microsoft 365">
+      <form id="lead" novalidate>
+        <h2>Descárgalo gratis</h2>
+        <p class="sub">PDF de 5 páginas, listo para imprimir y marcar.</p>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" autocomplete="name" required>
+        <label for="correo">Correo de trabajo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required>
+        <div class="row">
+          <div>
+            <label for="rol">Tu rol</label>
+            <select id="rol" name="rol" required>
+              <option value="">Elige…</option>
+              <option>Gerencia / dirección de TI</option>
+              <option>Administrador de Microsoft 365</option>
+              <option>Seguridad / SOC</option>
+              <option>Ingeniero de nube / Azure</option>
+              <option>Consultor</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="tamano">Tamaño de tu organización</label>
+            <select id="tamano" name="tamano" required>
+              <option value="">Elige…</option>
+              <option>1 – 50 usuarios</option>
+              <option>51 – 300 usuarios</option>
+              <option>301 – 1.000 usuarios</option>
+              <option>Más de 1.000 usuarios</option>
+            </select>
+          </div>
+        </div>
+        <label class="consent"><input type="checkbox" id="acepto" name="acepto" required>
+          <span>Autorizo el tratamiento de mis datos para recibir este checklist y contenido sobre seguridad y nube Microsoft, según la <a href="#privacidad">política de tratamiento de datos</a>. Puedo darme de baja cuando quiera.</span></label>
+        <input type="text" name="empresa_web" id="empresa_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="btn" type="submit" id="enviar">Descargar el checklist gratis</button>
+        <div class="err" id="err"></div>
+        <p class="fine">Sin spam. Un correo útil cada semana, como mucho.</p>
+      </form>
+
+      <div class="thanks" id="thanks">
+        <div class="ok">✓</div>
+        <h2>¡Listo! Aquí tienes tu checklist</h2>
+        <p>También te lo enviaremos a tu correo.</p>
+        <a class="btn" href="assets/checklist-seguridad-microsoft-365.pdf" download>Descargar PDF</a>
+        <a class="btn ghost" href="#video">Ver el video donde lo explico</a>
+        <a class="btn ghost" href="#diagnostico">¿Quieres que lo revisemos juntos?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section class="block" id="contenido">
+  <div class="wrap">
+    <div class="mono eyebrow">Qué incluye</div>
+    <h2 class="title">10 puntos, en el orden en que los reviso</h2>
+    <p class="intro">No empiezo por lo sofisticado. Empiezo por lo básico que, en la mayoría de los tenants que reviso, está mal configurado.</p>
+    <div class="grid10">
+      <div><span>01</span>MFA para todos</div>
+      <div><span>02</span>Administradores globales</div>
+      <div><span>03</span>Autenticación heredada</div>
+      <div><span>04</span>Reenvío automático de correo</div>
+      <div><span>05</span>Registro de auditoría</div>
+      <div><span>06</span>Uso compartido externo</div>
+      <div><span>07</span>Consentimiento de aplicaciones</div>
+      <div><span>08</span>Invitados y colaboración</div>
+      <div><span>09</span>SPF, DKIM y DMARC</div>
+      <div><span>10</span>Secure Score</div>
+    </div>
+    <div class="prio"><span class="pill p1">Esta semana: 01 · 02 · 03</span><span class="pill p2">Este mes: 04 · 07 · 09</span><span class="pill p3">Este trimestre: 05 · 06 · 08 · 10</span></div>
+
+    <div class="peek">
+      <img src="assets/checklist-pagina2.png" alt="Página interior del checklist con los puntos 1 a 4">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px">Cada punto, en una ficha</h3>
+        <ul>
+          <li><b>Qué revisar</b>: la pregunta concreta.</li>
+          <li><b>Dónde</b>: la ruta en Entra, Defender, Purview o SharePoint.</li>
+          <li><b>Señal de alerta</b>: lo que debería preocuparte.</li>
+          <li><b>Qué hacer</b>: la recomendación, con la alternativa si tu licencia no lo incluye.</li>
+          <li><b>Para gerencia</b>: el riesgo en una frase.</li>
+        </ul>
+        <a class="btn" href="#descargar" style="width:auto;margin-top:12px;padding:13px 22px">Quiero el checklist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="block" id="video">
+  <div class="wrap">
+    <div class="mono eyebrow">El video</div>
+    <h2 class="title">Te muestro los 10 puntos en pantalla</h2>
+    <p class="intro">Recorrido completo en un entorno de pruebas: antes, corrección y después.</p>
+    <div class="video">
+      <!-- Cuando publiques el video, reemplaza este bloque por:
+      <iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="Las 10 configuraciones de seguridad que reviso primero en Microsoft 365" allowfullscreen></iframe> -->
+      <div><b style="color:#aaa">Video próximamente</b><br>Suscríbete en YouTube: <a href="https://www.youtube.com/@geekpandacloud" target="_blank" rel="noopener">@geekpandacloud</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="block" id="autor">
+  <div class="wrap about">
+    <div class="photo">Tu foto aquí<br>(assets/ademir.jpg)<!-- Reemplazar por: <img src="assets/ademir.jpg" alt="Ademir Soleto"> --></div>
+    <div>
+      <div class="mono eyebrow">Quién soy</div>
+      <h2 class="title">Ademir Soleto</h2>
+      <p class="intro">Arquitecto de nube y seguridad Microsoft. He llevado arquitecturas locales a Azure, migrado organizaciones completas de Google Workspace a Microsoft 365 y protegido esos entornos con Microsoft Defender y Sentinel, en el sector privado y en el gobierno nacional. Comparto en español lo que aprendo en cada proyecto.</p>
+      <div class="facts">
+        <div><b>+14 años</b><small>en nube, seguridad y modernización</small></div>
+        <div><b>Empresas y gobierno</b><small>programas a escala empresarial</small></div>
+        <div><b>Certificado</b><small>en Azure, Microsoft 365 y Seguridad</small></div>
+      </div>
+      <div class="tags"><span>Microsoft Sentinel</span><span>KQL</span><span>Defender XDR</span><span>Defender for Cloud</span><span>Entra ID</span><span>Azure</span><span>Microsoft 365</span><span>Migraciones</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO EMB -->
+<section class="block" id="diagnostico">
+  <div class="wrap">
+    <div class="emb">
+      <div>
+        <div class="mono eyebrow">Diagnóstico de seguridad Microsoft 365 · EMB</div>
+        <h2 class="title">¿Prefieres que lo <span class="hl">revisemos juntos</span>?</h2>
+        <p class="intro">En EMB revisamos estos 10 puntos y más en tu Microsoft 365, y te entregamos:</p>
+        <ul>
+          <li>Los hallazgos priorizados por riesgo</li>
+          <li>Una hoja de ruta de corrección por semana, mes y trimestre</li>
+          <li>Recomendaciones explicadas para TI y para gerencia</li>
+        </ul>
+      </div>
+      <div class="side">
+        <p>Cuéntame cómo está tu entorno y vemos si el diagnóstico tiene sentido para tu organización.</p>
+        <a class="btn" href="https://www.linkedin.com/in/ademir-soleto/" target="_blank" rel="noopener">Escríbeme en LinkedIn</a>
+        <!-- Opcional: <a class="btn ghost" href="mailto:CORREO_EMB">Escribir a EMB</a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+  <div class="wrap faq">
+    <div class="mono eyebrow">Preguntas frecuentes</div>
+    <h2 class="title">Antes de descargar</h2>
+    <details><summary>¿Necesito licencias especiales?</summary><p>No para revisar. Algunas correcciones requieren Microsoft Entra ID P1 o P2 (incluidas en Microsoft 365 Business Premium, E3 o E5). El checklist indica la alternativa cuando tu licencia no lo incluye.</p></details>
+    <details><summary>¿Sirve para una empresa pequeña?</summary><p>Sí. Los 10 puntos aplican desde unas pocas decenas de usuarios; en organizaciones grandes son el punto de partida antes de controles más avanzados.</p></details>
+    <details><summary>¿Puedo aplicar los cambios directamente?</summary><p>Recomiendo probar primero con un grupo piloto o en modo "solo informe", y avisar a los usuarios. Algunos cambios pueden dejar a alguien sin acceso si se aplican de golpe.</p></details>
+    <details><summary>¿Qué haces con mis datos?</summary><p>Los uso solo para enviarte el checklist y contenido relacionado. No los vendo ni los comparto. Puedes darte de baja en cualquier momento.</p></details>
+  </div>
+</section>
+
+<!-- POLÍTICA DE DATOS: completar los campos entre [corchetes] y revisar con EMB / asesor legal antes de publicar -->
+<section class="block" id="privacidad">
+  <div class="wrap faq">
+    <div class="mono eyebrow">Tratamiento de datos personales</div>
+    <h2 class="title" style="font-size:26px">Política de tratamiento de datos</h2>
+    <p class="intro" style="font-size:15px;max-width:860px">
+      <b>Responsable:</b> [Nombre del responsable: Ademir Soleto o EMB], [ciudad, país], contacto: [correo de contacto].<br>
+      <b>Datos que recogemos:</b> nombre, correo, rol y tamaño de la organización.<br>
+      <b>Para qué:</b> enviarte el checklist, contenido sobre seguridad y nube Microsoft e información de servicios relacionados.<br>
+      <b>Tus derechos:</b> conocer, actualizar, rectificar y suprimir tus datos, y revocar esta autorización, escribiendo a [correo de contacto]. En Colombia, este tratamiento se rige por la Ley 1581 de 2012.<br>
+      <b>No vendemos</b> ni compartimos tus datos con terceros para fines comerciales.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Ademir Soleto · GeekPandaCloud</div>
+    <div>
+      <a href="https://www.linkedin.com/in/ademir-soleto/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@geekpandacloud" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@geek.panda" target="_blank" rel="noopener">TikTok</a>
+      <a href="#privacidad">Política de tratamiento de datos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ==== CONFIGURACIÓN ====
+     FORM_ENDPOINT: la dirección que guarda los contactos (se define al publicar).
+     Mientras esté vacía, el formulario funciona en modo de prueba: valida y muestra la descarga,
+     pero NO guarda los datos en ningún lado. */
+  const FORM_ENDPOINT = "";
+
+  const form = document.getElementById('lead');
+  const err = document.getElementById('err');
+  const btn = document.getElementById('enviar');
+
+  function showError(msg){ err.textContent = msg; err.style.display = 'block'; }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.style.display = 'none';
+    const d = Object.fromEntries(new FormData(form));
+    if (d.empresa_web) return;                              // trampa para bots
+    if (!d.nombre.trim()) return showError('Escribe tu nombre.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return showError('Revisa tu correo.');
+    if (!d.rol || !d.tamano) return showError('Elige tu rol y el tamaño de tu organización.');
+    if (!document.getElementById('acepto').checked) return showError('Necesitamos tu autorización para enviarte el checklist.');
+
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      if (FORM_ENDPOINT) {
+        const r = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ nombre: d.nombre.trim(), correo: d.correo.trim(), rol: d.rol, tamano: d.tamano,
+                                 autorizacion: true, origen: 'checklist-seguridad-m365', fecha: new Date().toISOString() })
+        });
+        if (!r.ok) throw new Error(r.status);
+      } else {
+        console.warn('Modo de prueba: FORM_ENDPOINT vacío, el contacto no se guardó.');
+      }
+      form.style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+    } catch (x) {
+      showError('No se pudo enviar. Intenta de nuevo en un momento.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Descargar el checklist gratis';
+    }
+  });
+</script>
+</body>
+</html>
